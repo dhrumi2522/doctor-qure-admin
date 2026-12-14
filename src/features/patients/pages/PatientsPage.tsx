@@ -1,7 +1,6 @@
-import { useState } from "react";
+import { useNavigate } from "@tanstack/react-router";
 import { Eye } from "lucide-react";
 import { DataTable, type DataTableColumn } from "@/components/common/DataTable";
-import { EntityDetailDialog } from "@/components/common/EntityDetailDialog";
 import { PageHeader } from "@/components/common/PageHeader";
 import { ErrorMessage } from "@/components/common/StateFeedback";
 import { StatusBadge } from "@/components/common/StatusBadge";
@@ -13,6 +12,7 @@ import { useManagementTableState } from "@/hooks/useManagementTableState";
 import { AdminLayout } from "@/layouts/AdminLayout";
 
 export function PatientsPage() {
+  const navigate = useNavigate();
   const {
     queryParams,
     search,
@@ -24,10 +24,6 @@ export function PatientsPage() {
     toggleSort,
     setPage,
   } = useManagementTableState(10);
-
-  const [selectedPatient, setSelectedPatient] = useState<PatientRecord | null>(
-    null
-  );
 
   const { data, isLoading, isError } = usePatientsQuery(queryParams);
 
@@ -75,7 +71,12 @@ export function PatientsPage() {
       render: (row) => (
         <button
           type="button"
-          onClick={() => setSelectedPatient(row)}
+          onClick={() =>
+            void navigate({
+              to: "/patients/$patientId",
+              params: { patientId: row.id },
+            })
+          }
           aria-label={`View details for ${row.patientName}`}
           className="inline-flex size-8 items-center justify-center rounded-md text-[var(--brand-heading)] transition-colors hover:bg-[var(--brand-section)] hover:text-[var(--brand-primary)]"
         >
@@ -124,39 +125,6 @@ export function PatientsPage() {
           onPageChange={setPage}
         />
       ) : null}
-
-      <EntityDetailDialog
-        open={Boolean(selectedPatient)}
-        onOpenChange={(open) => {
-          if (!open) setSelectedPatient(null);
-        }}
-        title={selectedPatient?.patientName ?? "Patient Details"}
-        subtitle={
-          selectedPatient ? `Patient ID: #${selectedPatient.id}` : undefined
-        }
-        fields={
-          selectedPatient
-            ? [
-                { label: "Mobile Number", value: selectedPatient.mobileNumber },
-                {
-                  label: "Registration Date",
-                  value: selectedPatient.registrationDate,
-                },
-                {
-                  label: "Total Appointments",
-                  value: String(selectedPatient.totalAppointments).padStart(
-                    2,
-                    "0"
-                  ),
-                },
-                {
-                  label: "Status",
-                  value: <StatusBadge status={selectedPatient.status} />,
-                },
-              ]
-            : []
-        }
-      />
     </AdminLayout>
   );
 }

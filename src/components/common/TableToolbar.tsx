@@ -7,29 +7,39 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import type { StatusFilter } from "@/types/management";
 
-interface TableToolbarProps {
+export interface FilterOption<T extends string = string> {
+  value: T;
+  label: string;
+}
+
+const DEFAULT_STATUS_OPTIONS: FilterOption[] = [
+  { value: "ALL", label: "All Status" },
+  { value: "ACTIVE", label: "Active" },
+  { value: "INACTIVE", label: "Inactive" },
+];
+
+interface TableToolbarProps<T extends string = string> {
   search: string;
   onSearchChange: (value: string) => void;
-  statusFilter: StatusFilter;
-  onStatusFilterChange: (value: StatusFilter) => void;
+  statusFilter: T;
+  onStatusFilterChange: (value: T) => void;
+  statusOptions?: FilterOption<T>[];
   searchPlaceholder?: string;
 }
 
-const STATUS_LABELS: Record<StatusFilter, string> = {
-  ALL: "All Status",
-  ACTIVE: "Active",
-  INACTIVE: "Inactive",
-};
-
-export function TableToolbar({
+export function TableToolbar<T extends string = string>({
   search,
   onSearchChange,
   statusFilter,
   onStatusFilterChange,
+  statusOptions = DEFAULT_STATUS_OPTIONS as FilterOption<T>[],
   searchPlaceholder = "Search...",
-}: TableToolbarProps) {
+}: TableToolbarProps<T>) {
+  const selectedLabel =
+    statusOptions.find((opt) => opt.value === statusFilter)?.label ??
+    "All Status";
+
   return (
     <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
       <div className="relative w-full sm:max-w-[270px]">
@@ -55,7 +65,7 @@ export function TableToolbar({
           value={statusFilter}
           onValueChange={(value) => {
             if (value) {
-              onStatusFilterChange(value as StatusFilter);
+              onStatusFilterChange(value as T);
             }
           }}
         >
@@ -63,12 +73,14 @@ export function TableToolbar({
             aria-label="Filter by status"
             className="h-9 min-w-[130px] rounded-lg border-[var(--brand-border)] bg-white text-xs font-medium text-[var(--brand-heading)]"
           >
-            <SelectValue>{STATUS_LABELS[statusFilter]}</SelectValue>
+            <SelectValue>{selectedLabel}</SelectValue>
           </SelectTrigger>
           <SelectContent align="end">
-            <SelectItem value="ALL">All Status</SelectItem>
-            <SelectItem value="ACTIVE">Active</SelectItem>
-            <SelectItem value="INACTIVE">Inactive</SelectItem>
+            {statusOptions.map((option) => (
+              <SelectItem key={option.value} value={option.value}>
+                {option.label}
+              </SelectItem>
+            ))}
           </SelectContent>
         </Select>
       </div>

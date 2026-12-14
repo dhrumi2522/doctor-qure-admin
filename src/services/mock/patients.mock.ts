@@ -1,4 +1,7 @@
-import type { PatientRecord } from "@/features/patients/types/patient.types";
+import type {
+  PatientDetailResponse,
+  PatientRecord,
+} from "@/features/patients/types/patient.types";
 import type { ManagementQueryParams, PaginatedResult } from "@/types/management";
 import { queryMockCollection } from "./query-helper";
 
@@ -51,4 +54,244 @@ export async function mockFetchPatients(
       }
     }
   );
+}
+
+export async function mockFetchPatientById(
+  patientId: string
+): Promise<PatientDetailResponse> {
+  const basePatient =
+    MOCK_PATIENTS.find((p) => p.id === patientId) ?? MOCK_PATIENTS[0];
+
+  return {
+    id: basePatient.id,
+    members: [
+      {
+        id: `${basePatient.id}-primary`,
+        displayName: basePatient.patientName,
+        personal: {
+          patientId: `DQ_${basePatient.id}`,
+          mobileNumber: basePatient.mobileNumber,
+          registrationDate: basePatient.registrationDate,
+          status: basePatient.status,
+          email: `${basePatient.patientName.toLowerCase().replace(/\s+/g, ".")}@example.com`,
+          bloodGroup: "O+",
+          height: "174 cm",
+          weight: "72 kg",
+          dateOfBirth: "14 Aug 1994",
+          city: "Bengaluru",
+          medicalReports: [
+            {
+              id: "rep-1",
+              fileName: "Complete_Blood_Count.pdf",
+              url: "#report-cbc",
+            },
+            {
+              id: "rep-2",
+              fileName: "Lipid_Profile_Report.pdf",
+              url: "#report-lipid",
+            },
+          ],
+        },
+        lifestyle: {
+          smokingHabits: "Non-smoker",
+          alcoholConsumption: "Occasional",
+          activityLevel: "Moderately Active",
+          foodPreference: "Vegetarian",
+          occupation: "Software Engineer",
+        },
+        medical: {
+          allergies: "Penicillin, Dust Mites",
+          currentMedications: "Vitamin D3 1000 IU",
+          pastMedications: "Azithromycin 500mg (2024)",
+          chronicDiseases: "None",
+          injuries: "Left ankle sprain (2021)",
+          surgeries: "None",
+        },
+        appointments: [
+          {
+            id: "1232",
+            doctorName: "Dr. Rajesh Mehta",
+            symptoms: "Mild chest discomfort",
+            appointmentType: "Video Call",
+            appointmentDate: "18 Mar 2026",
+            time: "10:30 AM",
+            status: "COMPLETED",
+            prescriptionSummary:
+              "Tab. Pantoprazole 40mg once daily before breakfast for 7 days. Follow-up ECG if symptoms persist.",
+          },
+          {
+            id: "1233",
+            doctorName: "Dr. Kavita Deshpande",
+            symptoms: "Seasonal fever & cough",
+            appointmentType: "Physical",
+            appointmentDate: "22 Mar 2026",
+            time: "04:15 PM",
+            status: "PENDING",
+          },
+          {
+            id: "1234",
+            doctorName: "Dr. Anjali Kapoor",
+            symptoms: "Routine health check",
+            appointmentType: "Video Call",
+            appointmentDate: "25 Mar 2026",
+            time: "11:00 AM",
+            status: "CANCELED",
+          },
+          {
+            id: "1235",
+            doctorName: "Dr. Vivek Kulkarni",
+            symptoms: "Migraine headache",
+            appointmentType: "Physical",
+            appointmentDate: "29 Mar 2026",
+            time: "06:00 PM",
+            status: "COMPLETED",
+            prescriptionSummary:
+              "Tab. Sumatriptan 50mg SOS at onset of headache. Maintain hydration and regular sleep schedule.",
+          },
+        ],
+        consultations: [
+          {
+            id: "1232",
+            doctorName: "Dr. Rajesh Mehta",
+            symptoms: "Mild chest discomfort",
+            appointmentDate: "18 Mar 2026",
+            time: "10:30 AM",
+            status: "COMPLETED",
+            prescriptionSummary:
+              "Tab. Pantoprazole 40mg once daily before breakfast for 7 days.",
+          },
+          {
+            id: "1235",
+            doctorName: "Dr. Vivek Kulkarni",
+            symptoms: "Migraine headache",
+            appointmentDate: "29 Mar 2026",
+            time: "06:00 PM",
+            status: "COMPLETED",
+            prescriptionSummary:
+              "Tab. Sumatriptan 50mg SOS at onset of headache.",
+          },
+          {
+            id: "1238",
+            doctorName: "Dr. Nandini Rao",
+            symptoms: "Eye strain & dryness",
+            appointmentDate: "02 Apr 2026",
+            time: "03:00 PM",
+            status: "COMPLETED",
+            prescriptionSummary:
+              "Carboxymethylcellulose 0.5% eye drops, 1 drop in each eye 3 times daily.",
+          },
+        ],
+        payments: {
+          totalPaid: 12800,
+          totalRefunded: 800,
+          items: [
+            {
+              id: "1232",
+              doctorName: "Dr. Rajesh Mehta",
+              symptoms: "Mild chest discomfort",
+              appointmentDate: "18 Mar 2026",
+              time: "10:30 AM",
+              amount: 800,
+              status: "PAID",
+            },
+            {
+              id: "1234",
+              doctorName: "Dr. Anjali Kapoor",
+              symptoms: "Routine health check",
+              appointmentDate: "25 Mar 2026",
+              time: "11:00 AM",
+              amount: 800,
+              status: "REFUND",
+            },
+            {
+              id: "1235",
+              doctorName: "Dr. Vivek Kulkarni",
+              symptoms: "Migraine headache",
+              appointmentDate: "29 Mar 2026",
+              time: "06:00 PM",
+              amount: 800,
+              status: "PAID",
+            },
+          ],
+        },
+      },
+      {
+        id: `${basePatient.id}-relation`,
+        displayName: "Meera Sharma",
+        relationLabel: "Spouse",
+        personal: {
+          patientId: `DQ_${basePatient.id}_R1`,
+          mobileNumber: "+91 98765 00112",
+          registrationDate: "20 Feb 2026",
+          status: "ACTIVE",
+          email: "meera.sharma@example.com",
+          bloodGroup: "A+",
+          height: "162 cm",
+          weight: "58 kg",
+          dateOfBirth: "03 Nov 1996",
+          city: "Bengaluru",
+          medicalReports: [
+            {
+              id: "rep-r1",
+              fileName: "Thyroid_Panel_Feb2026.pdf",
+              url: "#report-thyroid",
+            },
+          ],
+        },
+        lifestyle: {
+          smokingHabits: "Non-smoker",
+          alcoholConsumption: "None",
+          activityLevel: "Active",
+          foodPreference: "Vegetarian",
+          occupation: "Product Designer",
+        },
+        medical: {
+          allergies: "None",
+          currentMedications: "Folic Acid 5mg",
+          pastMedications: "None",
+          chronicDiseases: "None",
+          injuries: "None",
+          surgeries: "None",
+        },
+        appointments: [
+          {
+            id: "1301",
+            doctorName: "Dr. Anjali Kapoor",
+            symptoms: "Annual wellness check",
+            appointmentType: "Physical",
+            appointmentDate: "10 Mar 2026",
+            time: "11:30 AM",
+            status: "COMPLETED",
+            prescriptionSummary: "Continue daily multivitamins and balanced diet.",
+          },
+        ],
+        consultations: [
+          {
+            id: "1301",
+            doctorName: "Dr. Anjali Kapoor",
+            symptoms: "Annual wellness check",
+            appointmentDate: "10 Mar 2026",
+            time: "11:30 AM",
+            status: "COMPLETED",
+            prescriptionSummary: "Continue daily multivitamins and balanced diet.",
+          },
+        ],
+        payments: {
+          totalPaid: 700,
+          totalRefunded: 0,
+          items: [
+            {
+              id: "1301",
+              doctorName: "Dr. Anjali Kapoor",
+              symptoms: "Annual wellness check",
+              appointmentDate: "10 Mar 2026",
+              time: "11:30 AM",
+              amount: 700,
+              status: "PAID",
+            },
+          ],
+        },
+      },
+    ],
+  };
 }

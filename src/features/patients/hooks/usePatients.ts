@@ -9,3 +9,11 @@ export function usePatientsQuery(params: ManagementQueryParams) {
     placeholderData: keepPreviousData,
   });
 }
+
+export function usePatientDetailQuery(patientId: string) {
+  return useQuery({
+    queryKey: ["patient-detail", patientId],
+    queryFn: () => patientsService.getPatientById(patientId),
+    enabled: Boolean(patientId),
+  });
+}
