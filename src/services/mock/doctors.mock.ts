@@ -1,4 +1,7 @@
-import type { DoctorRecord } from "@/features/doctors/types/doctor.types";
+import type {
+  DoctorDetailResponse,
+  DoctorRecord,
+} from "@/features/doctors/types/doctor.types";
 import type { ManagementQueryParams, PaginatedResult } from "@/types/management";
 import { queryMockCollection } from "./query-helper";
 
@@ -56,4 +59,154 @@ export async function mockFetchDoctors(
       }
     }
   );
+}
+
+export async function mockFetchDoctorById(
+  doctorId: string
+): Promise<DoctorDetailResponse> {
+  const baseDoctor =
+    MOCK_DOCTORS.find((d) => d.id === doctorId) ?? MOCK_DOCTORS[0];
+
+  return {
+    id: baseDoctor.id,
+    personal: {
+      doctorId: `DOC_${baseDoctor.id}`,
+      fullName: baseDoctor.doctorName,
+      registrationDate: "10 Jan 2025",
+      dateOfBirth: "22 May 1982",
+      phoneNumber: "+91 98765 11220",
+      city: "Bengaluru",
+      yearsOfExperience: baseDoctor.experience,
+      gender: "Male",
+      language: "English, Hindi",
+      specialties: baseDoctor.specialization,
+      bio: `Senior ${baseDoctor.specialization} specialist with ${baseDoctor.experience} of clinical and telemedicine experience.`,
+    },
+    qualification: {
+      qualification: "MBBS, MD",
+      collegeUniversity: "All India Institute of Medical Sciences",
+      completionYear: "2011",
+      awardName: "Best Clinical Excellence Award",
+      awardYear: "2021",
+      awardExperience: baseDoctor.experience,
+      awardGender: "Male",
+      registrationNumber: baseDoctor.registrationNumber,
+      registrationCouncil: "Medical Council of India",
+      registrationYear: "2012",
+    },
+    documents: {
+      qualificationProof: "Qualification.pdf",
+      registrationProof: "Registration.pdf",
+      identityProof: "Identity.pdf",
+    },
+    experience: {
+      title: `Senior Consultant - ${baseDoctor.specialization}`,
+      hospitalInstitute: "Apollo Care Hospital",
+      city: "Bengaluru",
+      startYear: "2018",
+      endYear: "Present",
+      experienceLetter: "Experience_Letter.pdf",
+    },
+    appointments: [
+      {
+        id: "1232",
+        patientName: "Aarav Sharma",
+        symptoms: "Mild chest discomfort",
+        appointmentType: "Video Call",
+        appointmentDate: "18 Mar 2026",
+        time: "10:30 AM",
+        status: "COMPLETED",
+        prescriptionSummary:
+          "Tab. Pantoprazole 40mg once daily before breakfast for 7 days.",
+      },
+      {
+        id: "1233",
+        patientName: "Priya Nair",
+        symptoms: "Elevated blood pressure",
+        appointmentType: "Physical",
+        appointmentDate: "22 Mar 2026",
+        time: "04:15 PM",
+        status: "PENDING",
+      },
+      {
+        id: "1234",
+        patientName: "Rohan Verma",
+        symptoms: "Routine cardiac checkup",
+        appointmentType: "Video Call",
+        appointmentDate: "25 Mar 2026",
+        time: "11:00 AM",
+        status: "COMPLETED",
+        prescriptionSummary:
+          "Continue daily 30-minute brisk walk and low-sodium diet.",
+      },
+    ],
+    consultations: [
+      {
+        id: "1232",
+        patientName: "Aarav Sharma",
+        symptoms: "Mild chest discomfort",
+        appointmentDate: "18 Mar 2026",
+        time: "10:30 AM",
+        status: "COMPLETED",
+        prescriptionSummary:
+          "Tab. Pantoprazole 40mg once daily before breakfast for 7 days.",
+      },
+      {
+        id: "1234",
+        patientName: "Rohan Verma",
+        symptoms: "Routine cardiac checkup",
+        appointmentDate: "25 Mar 2026",
+        time: "11:00 AM",
+        status: "COMPLETED",
+        prescriptionSummary:
+          "Continue daily 30-minute brisk walk and low-sodium diet.",
+      },
+      {
+        id: "1239",
+        patientName: "Meera Joshi",
+        symptoms: "Palpitations & fatigue",
+        appointmentDate: "29 Mar 2026",
+        time: "02:30 PM",
+        status: "COMPLETED",
+        prescriptionSummary:
+          "Order thyroid panel and CBC; follow up in 1 week.",
+      },
+    ],
+    payments: {
+      totalPaid: 12800,
+      totalRefunded: 800,
+      items: [
+        {
+          id: "1232",
+          patientName: "Aarav Sharma",
+          symptoms: "Mild chest discomfort",
+          appointmentType: "Video Call",
+          appointmentDate: "18 Mar 2026",
+          time: "10:30 AM",
+          amount: 800,
+          status: "PAID",
+        },
+        {
+          id: "1233",
+          patientName: "Priya Nair",
+          symptoms: "Elevated blood pressure",
+          appointmentType: "Video Call",
+          appointmentDate: "22 Mar 2026",
+          time: "04:15 PM",
+          amount: 800,
+          status: "REFUND",
+        },
+        {
+          id: "1234",
+          patientName: "Rohan Verma",
+          symptoms: "Routine cardiac checkup",
+          appointmentType: "Instant Consultations",
+          appointmentDate: "25 Mar 2026",
+          time: "11:00 AM",
+          amount: 800,
+          status: "PAID",
+        },
+      ],
+    },
+  };
 }

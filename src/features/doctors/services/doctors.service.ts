@@ -1,7 +1,13 @@
 import { env } from "@/config/env";
 import { apiClient } from "@/lib/axios";
-import { mockFetchDoctors } from "@/services/mock/doctors.mock";
-import type { DoctorRecord } from "@/features/doctors/types/doctor.types";
+import {
+  mockFetchDoctorById,
+  mockFetchDoctors,
+} from "@/services/mock/doctors.mock";
+import type {
+  DoctorDetailResponse,
+  DoctorRecord,
+} from "@/features/doctors/types/doctor.types";
 import type { ManagementQueryParams, PaginatedResult } from "@/types/management";
 
 export const doctorsService = {
@@ -14,6 +20,16 @@ export const doctorsService = {
     const { data } = await apiClient.get<PaginatedResult<DoctorRecord>>(
       "/doctors",
       { params }
+    );
+    return data;
+  },
+
+  async getDoctorById(doctorId: string): Promise<DoctorDetailResponse> {
+    if (env.useMockAuth) {
+      return mockFetchDoctorById(doctorId);
+    }
+    const { data } = await apiClient.get<DoctorDetailResponse>(
+      `/doctors/${doctorId}`
     );
     return data;
   },

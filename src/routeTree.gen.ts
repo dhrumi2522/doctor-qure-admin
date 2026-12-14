@@ -15,8 +15,9 @@ import { Route as ClinicVerificationRouteImport } from './routes/clinic-verifica
 import { Route as ClinicsRouteImport } from './routes/clinics'
 import { Route as DashboardRouteImport } from './routes/dashboard'
 import { Route as DoctorVerificationRouteImport } from './routes/doctor-verification'
-import { Route as DoctorsRouteImport } from './routes/doctors'
 import { Route as LoginRouteImport } from './routes/login'
+import { Route as DoctorsIndexRouteImport } from './routes/doctors/index'
+import { Route as DoctorsDoctorIdRouteImport } from './routes/doctors/$doctorId'
 import { Route as PatientsIndexRouteImport } from './routes/patients/index'
 import { Route as PatientsPatientIdRouteImport } from './routes/patients/$patientId'
 
@@ -50,14 +51,19 @@ const DoctorVerificationRoute = DoctorVerificationRouteImport.update({
   path: '/doctor-verification',
   getParentRoute: () => rootRouteImport,
 } as any)
-const DoctorsRoute = DoctorsRouteImport.update({
-  id: '/doctors',
-  path: '/doctors',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const LoginRoute = LoginRouteImport.update({
   id: '/login',
   path: '/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DoctorsIndexRoute = DoctorsIndexRouteImport.update({
+  id: '/doctors/',
+  path: '/doctors/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DoctorsDoctorIdRoute = DoctorsDoctorIdRouteImport.update({
+  id: '/doctors/$doctorId',
+  path: '/doctors/$doctorId',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PatientsIndexRoute = PatientsIndexRouteImport.update({
@@ -78,9 +84,10 @@ export interface FileRoutesByFullPath {
   '/clinics': typeof ClinicsRoute
   '/dashboard': typeof DashboardRoute
   '/doctor-verification': typeof DoctorVerificationRoute
-  '/doctors': typeof DoctorsRoute
   '/login': typeof LoginRoute
+  '/doctors/$doctorId': typeof DoctorsDoctorIdRoute
   '/patients/$patientId': typeof PatientsPatientIdRoute
+  '/doctors/': typeof DoctorsIndexRoute
   '/patients/': typeof PatientsIndexRoute
 }
 export interface FileRoutesByTo {
@@ -90,9 +97,10 @@ export interface FileRoutesByTo {
   '/clinics': typeof ClinicsRoute
   '/dashboard': typeof DashboardRoute
   '/doctor-verification': typeof DoctorVerificationRoute
-  '/doctors': typeof DoctorsRoute
   '/login': typeof LoginRoute
+  '/doctors/$doctorId': typeof DoctorsDoctorIdRoute
   '/patients/$patientId': typeof PatientsPatientIdRoute
+  '/doctors': typeof DoctorsIndexRoute
   '/patients': typeof PatientsIndexRoute
 }
 export interface FileRoutesById {
@@ -103,9 +111,10 @@ export interface FileRoutesById {
   '/clinics': typeof ClinicsRoute
   '/dashboard': typeof DashboardRoute
   '/doctor-verification': typeof DoctorVerificationRoute
-  '/doctors': typeof DoctorsRoute
   '/login': typeof LoginRoute
+  '/doctors/$doctorId': typeof DoctorsDoctorIdRoute
   '/patients/$patientId': typeof PatientsPatientIdRoute
+  '/doctors/': typeof DoctorsIndexRoute
   '/patients/': typeof PatientsIndexRoute
 }
 export interface FileRouteTypes {
@@ -117,9 +126,10 @@ export interface FileRouteTypes {
     | '/clinics'
     | '/dashboard'
     | '/doctor-verification'
-    | '/doctors'
     | '/login'
+    | '/doctors/$doctorId'
     | '/patients/$patientId'
+    | '/doctors/'
     | '/patients/'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -129,9 +139,10 @@ export interface FileRouteTypes {
     | '/clinics'
     | '/dashboard'
     | '/doctor-verification'
-    | '/doctors'
     | '/login'
+    | '/doctors/$doctorId'
     | '/patients/$patientId'
+    | '/doctors'
     | '/patients'
   id:
     | '__root__'
@@ -141,9 +152,10 @@ export interface FileRouteTypes {
     | '/clinics'
     | '/dashboard'
     | '/doctor-verification'
-    | '/doctors'
     | '/login'
+    | '/doctors/$doctorId'
     | '/patients/$patientId'
+    | '/doctors/'
     | '/patients/'
   fileRoutesById: FileRoutesById
 }
@@ -154,9 +166,10 @@ export interface RootRouteChildren {
   ClinicsRoute: typeof ClinicsRoute
   DashboardRoute: typeof DashboardRoute
   DoctorVerificationRoute: typeof DoctorVerificationRoute
-  DoctorsRoute: typeof DoctorsRoute
   LoginRoute: typeof LoginRoute
+  DoctorsDoctorIdRoute: typeof DoctorsDoctorIdRoute
   PatientsPatientIdRoute: typeof PatientsPatientIdRoute
+  DoctorsIndexRoute: typeof DoctorsIndexRoute
   PatientsIndexRoute: typeof PatientsIndexRoute
 }
 
@@ -204,18 +217,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DoctorVerificationRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/doctors': {
-      id: '/doctors'
-      path: '/doctors'
-      fullPath: '/doctors'
-      preLoaderRoute: typeof DoctorsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/login': {
       id: '/login'
       path: '/login'
       fullPath: '/login'
       preLoaderRoute: typeof LoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/doctors/': {
+      id: '/doctors/'
+      path: '/doctors'
+      fullPath: '/doctors/'
+      preLoaderRoute: typeof DoctorsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/doctors/$doctorId': {
+      id: '/doctors/$doctorId'
+      path: '/doctors/$doctorId'
+      fullPath: '/doctors/$doctorId'
+      preLoaderRoute: typeof DoctorsDoctorIdRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/patients/': {
@@ -242,9 +262,10 @@ const rootRouteChildren: RootRouteChildren = {
   ClinicsRoute: ClinicsRoute,
   DashboardRoute: DashboardRoute,
   DoctorVerificationRoute: DoctorVerificationRoute,
-  DoctorsRoute: DoctorsRoute,
   LoginRoute: LoginRoute,
+  DoctorsDoctorIdRoute: DoctorsDoctorIdRoute,
   PatientsPatientIdRoute: PatientsPatientIdRoute,
+  DoctorsIndexRoute: DoctorsIndexRoute,
   PatientsIndexRoute: PatientsIndexRoute,
 }
 export const routeTree = rootRouteImport

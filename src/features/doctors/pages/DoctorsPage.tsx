@@ -1,7 +1,6 @@
-import { useState } from "react";
+import { useNavigate } from "@tanstack/react-router";
 import { Eye } from "lucide-react";
 import { DataTable, type DataTableColumn } from "@/components/common/DataTable";
-import { EntityDetailDialog } from "@/components/common/EntityDetailDialog";
 import { PageHeader } from "@/components/common/PageHeader";
 import { ErrorMessage } from "@/components/common/StateFeedback";
 import { StatusBadge } from "@/components/common/StatusBadge";
@@ -24,6 +23,7 @@ function getInitials(name: string): string {
 }
 
 export function DoctorsPage() {
+  const navigate = useNavigate();
   const {
     queryParams,
     search,
@@ -35,10 +35,6 @@ export function DoctorsPage() {
     toggleSort,
     setPage,
   } = useManagementTableState(10);
-
-  const [selectedDoctor, setSelectedDoctor] = useState<DoctorRecord | null>(
-    null
-  );
 
   const { data, isLoading, isError } = useDoctorsQuery(queryParams);
 
@@ -104,7 +100,12 @@ export function DoctorsPage() {
       render: (row) => (
         <button
           type="button"
-          onClick={() => setSelectedDoctor(row)}
+          onClick={() =>
+            void navigate({
+              to: "/doctors/$doctorId",
+              params: { doctorId: row.id },
+            })
+          }
           aria-label={`View details for ${row.doctorName}`}
           className="inline-flex size-8 items-center justify-center rounded-md text-[var(--brand-heading)] transition-colors hover:bg-[var(--brand-section)] hover:text-[var(--brand-primary)]"
         >
@@ -153,40 +154,6 @@ export function DoctorsPage() {
           onPageChange={setPage}
         />
       ) : null}
-
-      <EntityDetailDialog
-        open={Boolean(selectedDoctor)}
-        onOpenChange={(open) => {
-          if (!open) setSelectedDoctor(null);
-        }}
-        title={selectedDoctor?.doctorName ?? "Doctor Details"}
-        subtitle={
-          selectedDoctor ? `Doctor ID: #${selectedDoctor.id}` : undefined
-        }
-        fields={
-          selectedDoctor
-            ? [
-                {
-                  label: "Specialization",
-                  value: selectedDoctor.specialization,
-                },
-                { label: "Experience", value: selectedDoctor.experience },
-                {
-                  label: "Registration Number",
-                  value: selectedDoctor.registrationNumber,
-                },
-                {
-                  label: "Consultation Fee",
-                  value: `₹${selectedDoctor.consultationFee}`,
-                },
-                {
-                  label: "Status",
-                  value: <StatusBadge status={selectedDoctor.status} />,
-                },
-              ]
-            : []
-        }
-      />
     </AdminLayout>
   );
 }
