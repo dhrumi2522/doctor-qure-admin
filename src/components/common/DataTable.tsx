@@ -71,7 +71,7 @@ export function DataTable<T>({
                   <TableHead
                     key={col.key}
                     className={cn(
-                      "h-10 px-4 text-xs font-semibold text-[var(--brand-heading)]",
+                      "h-10 px-4 text-md font-semibold text-[var(--brand-body)]",
                       alignClass,
                       col.className
                     )}
@@ -80,7 +80,7 @@ export function DataTable<T>({
                       <button
                         type="button"
                         onClick={() => onSortChange(col.key)}
-                        className="inline-flex items-center gap-1 font-semibold text-[var(--brand-heading)] transition-colors hover:text-[var(--brand-primary)]"
+                        className="inline-flex items-center gap-1 text-md font-bold text-[var(--brand-body)] "
                       >
                         <span>{col.header}</span>
                         {isSorted ? (
@@ -120,7 +120,7 @@ export function DataTable<T>({
                     <TableCell
                       key={col.key}
                       className={cn(
-                        "px-4 py-3 text-[13px] text-[var(--brand-body)]",
+                        "px-4 py-3 text-[14px] font-normal text-[var(--brand-body)]",
                         alignClass,
                         col.className
                       )}

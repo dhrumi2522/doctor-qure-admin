@@ -62,7 +62,7 @@ export function PersonalDetailsTab({
                 <a
                   href={report.url}
                   onClick={(e) => e.preventDefault()}
-                  className="inline-flex items-center gap-2 text-xs font-medium text-[var(--brand-heading)] transition-colors hover:text-[var(--brand-primary)]"
+                  className="inline-flex items-center gap-2 text-sm font-bold text-[var(--brand-heading)] transition-colors hover:text-[var(--brand-primary)]"
                 >
                   <span className="inline-flex size-5 items-center justify-center rounded bg-red-50 text-red-600">
                     <FileText className="size-3.5" aria-hidden="true" />

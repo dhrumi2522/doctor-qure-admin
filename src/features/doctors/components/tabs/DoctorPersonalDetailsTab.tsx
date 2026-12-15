@@ -71,7 +71,7 @@ export function DoctorPersonalDetailsTab({
       <SectionCard title="Qualification, Awards & Registration">
         <div className="flex flex-col gap-5 divide-y divide-[var(--brand-border)]/60">
           <div>
-            <h3 className="mb-3 text-xs font-semibold text-[var(--brand-heading)]">
+            <h3 className="mb-3 text-md font-semibold text-[var(--brand-heading)]">
               Qualification
             </h3>
             <DetailFieldGrid
@@ -90,7 +90,7 @@ export function DoctorPersonalDetailsTab({
           </div>
 
           <div className="pt-4">
-            <h3 className="mb-3 text-xs font-semibold text-[var(--brand-heading)]">
+            <h3 className="mb-3 text-md font-semibold text-[var(--brand-heading)]">
               Awards
             </h3>
             <DetailFieldGrid
@@ -107,7 +107,7 @@ export function DoctorPersonalDetailsTab({
           </div>
 
           <div className="pt-4">
-            <h3 className="mb-3 text-xs font-semibold text-[var(--brand-heading)]">
+            <h3 className="mb-3 text-md font-semibold text-[var(--brand-heading)]">
               Registration
             </h3>
             <DetailFieldGrid

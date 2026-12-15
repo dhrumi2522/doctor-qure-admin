@@ -16,11 +16,11 @@ export function SectionCard({ title, children, className }: SectionCardProps) {
       )}
     >
       <header className="bg-[#F3F4F6] px-5 py-2.5">
-        <h2 className="text-[13px] font-semibold text-[var(--brand-heading)]">
+        <h2 className="text-[16px] font-semibold text-[var(--brand-heading)]">
           {title}
         </h2>
       </header>
-      <div className="p-5">{children}</div>
+      <div className="p-4">{children}</div>
     </section>
   );
 }
