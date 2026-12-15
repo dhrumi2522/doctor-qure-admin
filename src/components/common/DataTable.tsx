@@ -71,7 +71,7 @@ export function DataTable<T>({
                   <TableHead
                     key={col.key}
                     className={cn(
-                      "h-10 px-4 text-md font-semibold text-[var(--brand-body)]",
+                      "h-10 px-4 text-md font-bold text-[var(--brand-body)]",
                       alignClass,
                       col.className
                     )}
@@ -120,7 +120,7 @@ export function DataTable<T>({
                     <TableCell
                       key={col.key}
                       className={cn(
-                        "px-4 py-3 text-[14px] font-normal text-[var(--brand-body)]",
+                        "px-4 py-3 text-[14px] font-normal text-[var(--brand-heading)]",
                         alignClass,
                         col.className
                       )}

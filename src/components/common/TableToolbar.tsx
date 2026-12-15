@@ -41,7 +41,7 @@ export function TableToolbar<T extends string = string>({
     "All Status";
 
   return (
-    <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+    <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
       <div className="relative w-full sm:max-w-[270px]">
         <Search
           className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-[var(--brand-muted)]/80"
@@ -57,10 +57,11 @@ export function TableToolbar<T extends string = string>({
         />
       </div>
 
-      <div className="flex items-center justify-between gap-2.5 sm:justify-end">
-        <span className="text-xs font-medium text-[var(--brand-muted)]">
+      <div className="flex items-center justify-between gap-2 sm:justify-end">
+        <span className="text-sm font-normal text-[var(--brand-heading)]">
           Filter by
         </span>
+
         <Select
           value={statusFilter}
           onValueChange={(value) => {
@@ -71,10 +72,11 @@ export function TableToolbar<T extends string = string>({
         >
           <SelectTrigger
             aria-label="Filter by status"
-            className="h-9 min-w-[130px] rounded-lg border-[var(--brand-border)] bg-white text-xs font-medium text-[var(--brand-heading)]"
+            className="h-[42px] w-[200px] shrink-0 gap-2 rounded-[6px] border border-[#E5E5E5] bg-white px-4 py-3 text-sm font-normal text-[var(--brand-heading)] shadow-none focus:ring-2 focus:ring-[var(--brand-primary)]/15"
           >
             <SelectValue>{selectedLabel}</SelectValue>
           </SelectTrigger>
+
           <SelectContent align="end">
             {statusOptions.map((option) => (
               <SelectItem key={option.value} value={option.value}>

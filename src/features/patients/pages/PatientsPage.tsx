@@ -33,7 +33,7 @@ export function PatientsPage() {
       header: "ID",
       sortable: true,
       render: (row) => (
-        <span className="font-medium text-[var(--brand-heading)]">{row.id}</span>
+        <span className="font-regular text-[var(--brand-heading)]">{row.id}</span>
       ),
     },
     {

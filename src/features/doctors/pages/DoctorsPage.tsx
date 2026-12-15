@@ -44,7 +44,7 @@ export function DoctorsPage() {
       header: "ID",
       sortable: true,
       render: (row) => (
-        <span className="font-medium text-[var(--brand-heading)]">{row.id}</span>
+        <span className="font-regular text-[var(--brand-heading)]">{row.id}</span>
       ),
     },
     {
@@ -58,7 +58,7 @@ export function DoctorsPage() {
               {getInitials(row.doctorName)}
             </AvatarFallback>
           </Avatar>
-          <span className="font-medium text-[var(--brand-heading)]">
+          <span className="font-regular text-[var(--brand-heading)]">
             {row.doctorName}
           </span>
         </div>

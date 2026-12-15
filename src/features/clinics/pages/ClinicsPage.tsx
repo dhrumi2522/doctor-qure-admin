@@ -1,7 +1,6 @@
-import { useState } from "react";
+import { useNavigate } from "@tanstack/react-router";
 import { Eye } from "lucide-react";
 import { DataTable, type DataTableColumn } from "@/components/common/DataTable";
-import { EntityDetailDialog } from "@/components/common/EntityDetailDialog";
 import { PageHeader } from "@/components/common/PageHeader";
 import { ErrorMessage } from "@/components/common/StateFeedback";
 import { StatusBadge } from "@/components/common/StatusBadge";
@@ -23,6 +22,7 @@ function getClinicInitials(name: string): string {
 }
 
 export function ClinicsPage() {
+  const navigate = useNavigate();
   const {
     queryParams,
     search,
@@ -35,10 +35,6 @@ export function ClinicsPage() {
     setPage,
   } = useManagementTableState(10);
 
-  const [selectedClinic, setSelectedClinic] = useState<ClinicRecord | null>(
-    null
-  );
-
   const { data, isLoading, isError } = useClinicsQuery(queryParams);
 
   const columns: DataTableColumn<ClinicRecord>[] = [
@@ -47,7 +43,7 @@ export function ClinicsPage() {
       header: "ID",
       sortable: true,
       render: (row) => (
-        <span className="font-medium text-[var(--brand-heading)]">{row.id}</span>
+        <span className="font-regular text-[var(--brand-heading)]">{row.id}</span>
       ),
     },
     {
@@ -61,7 +57,7 @@ export function ClinicsPage() {
               {getClinicInitials(row.clinicName)}
             </AvatarFallback>
           </Avatar>
-          <span className="font-medium text-[var(--brand-heading)]">
+          <span className="font-regular text-[var(--brand-heading)]">
             {row.clinicName}
           </span>
         </div>
@@ -103,7 +99,12 @@ export function ClinicsPage() {
       render: (row) => (
         <button
           type="button"
-          onClick={() => setSelectedClinic(row)}
+          onClick={() =>
+            void navigate({
+              to: "/clinics/$clinicId",
+              params: { clinicId: row.id },
+            })
+          }
           aria-label={`View details for ${row.clinicName}`}
           className="inline-flex size-8 items-center justify-center rounded-md text-[var(--brand-heading)] transition-colors hover:bg-[var(--brand-section)] hover:text-[var(--brand-primary)]"
         >
@@ -152,40 +153,6 @@ export function ClinicsPage() {
           onPageChange={setPage}
         />
       ) : null}
-
-      <EntityDetailDialog
-        open={Boolean(selectedClinic)}
-        onOpenChange={(open) => {
-          if (!open) setSelectedClinic(null);
-        }}
-        title={selectedClinic?.clinicName ?? "Clinic Details"}
-        subtitle={
-          selectedClinic ? `Clinic ID: #${selectedClinic.id}` : undefined
-        }
-        fields={
-          selectedClinic
-            ? [
-                {
-                  label: "Specialization",
-                  value: selectedClinic.specialization,
-                },
-                { label: "Owner Name", value: selectedClinic.ownerName },
-                {
-                  label: "Registration Number",
-                  value: selectedClinic.registrationNumber,
-                },
-                {
-                  label: "Consultation Fee",
-                  value: `₹${selectedClinic.consultationFee}`,
-                },
-                {
-                  label: "Status",
-                  value: <StatusBadge status={selectedClinic.status} />,
-                },
-              ]
-            : []
-        }
-      />
     </AdminLayout>
   );
 }

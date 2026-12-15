@@ -42,9 +42,9 @@ export function SegmentedTabs<T extends string = string>({
             aria-selected={isActive}
             onClick={() => onChange(tab.key)}
             className={cn(
-              "rounded-md px-3 py-2 text-center text-xs font-medium transition-colors",
+              "rounded-md px-3 py-2 text-center text-sm font-semibold transition-colors",
               isActive
-                ? "bg-[var(--brand-primary)] text-white shadow-xs"
+                ? "bg-[var(--brand-primary)] text-[var(--brand-white)]"
                 : "text-[var(--brand-body)] hover:bg-white/60 hover:text-[var(--brand-heading)]"
             )}
           >

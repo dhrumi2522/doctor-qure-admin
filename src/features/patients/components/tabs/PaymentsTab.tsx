@@ -51,7 +51,7 @@ export function PaymentsTab({
       key: "id",
       header: "ID",
       render: (row) => (
-        <span className="font-medium text-[var(--brand-heading)]">{row.id}</span>
+        <span className="font-regular text-[var(--brand-heading)]">{row.id}</span>
       ),
     },
     { key: "doctorName", header: "Doctor Name", render: (row) => row.doctorName },

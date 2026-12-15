@@ -1,4 +1,7 @@
-import type { ClinicRecord } from "@/features/clinics/types/clinic.types";
+import type {
+  ClinicDetailResponse,
+  ClinicRecord,
+} from "@/features/clinics/types/clinic.types";
 import type { ManagementQueryParams, PaginatedResult } from "@/types/management";
 import { queryMockCollection } from "./query-helper";
 
@@ -56,4 +59,132 @@ export async function mockFetchClinics(
       }
     }
   );
+}
+
+export async function mockFetchClinicById(
+  clinicId: string
+): Promise<ClinicDetailResponse> {
+  const baseClinic =
+    MOCK_CLINICS.find((c) => c.id === clinicId) ?? MOCK_CLINICS[0];
+
+  return {
+    id: baseClinic.id,
+    details: {
+      clinicId: `CLN_${baseClinic.id}`,
+      clinicName: baseClinic.clinicName,
+      registrationDate: "10 Jan 2025",
+      city: "Bengaluru",
+      locality: "Indiranagar",
+      address: "100 Feet Road, Near Metro Station",
+      timing: "09:00 AM - 08:00 PM",
+      specialties: baseClinic.specialization,
+      contactNumber: "+91 80 4123 4567",
+      consultationFees: `₹${baseClinic.consultationFee}`,
+      ownerName: baseClinic.ownerName,
+      proofOfOwnership: "Proof_of_Ownership.pdf",
+      yearOfFoundation: "2016",
+      description: `${baseClinic.clinicName} is a modern ${baseClinic.specialization} facility offering in-clinic and telemedicine consultations.`,
+      otherImages: ["img-1", "img-2", "img-3", "img-4"],
+    },
+    appointments: [
+      {
+        id: "1232",
+        patientName: "Aarav Sharma",
+        symptoms: "Mild chest discomfort",
+        appointmentType: "Video Call",
+        appointmentDate: "18 Mar 2026",
+        time: "10:30 AM",
+        status: "COMPLETED",
+        prescriptionSummary:
+          "Tab. Pantoprazole 40mg once daily before breakfast for 7 days.",
+      },
+      {
+        id: "1233",
+        patientName: "Priya Nair",
+        symptoms: "Elevated blood pressure",
+        appointmentType: "Physical",
+        appointmentDate: "22 Mar 2026",
+        time: "04:15 PM",
+        status: "PENDING",
+      },
+      {
+        id: "1234",
+        patientName: "Rohan Verma",
+        symptoms: "Routine health checkup",
+        appointmentType: "Video Call",
+        appointmentDate: "25 Mar 2026",
+        time: "11:00 AM",
+        status: "COMPLETED",
+        prescriptionSummary:
+          "Continue daily 30-minute brisk walk and balanced diet.",
+      },
+    ],
+    consultations: [
+      {
+        id: "1232",
+        patientName: "Aarav Sharma",
+        symptoms: "Mild chest discomfort",
+        appointmentDate: "18 Mar 2026",
+        time: "10:30 AM",
+        status: "COMPLETED",
+        prescriptionSummary:
+          "Tab. Pantoprazole 40mg once daily before breakfast for 7 days.",
+      },
+      {
+        id: "1234",
+        patientName: "Rohan Verma",
+        symptoms: "Routine health checkup",
+        appointmentDate: "25 Mar 2026",
+        time: "11:00 AM",
+        status: "COMPLETED",
+        prescriptionSummary:
+          "Continue daily 30-minute brisk walk and balanced diet.",
+      },
+      {
+        id: "1239",
+        patientName: "Meera Joshi",
+        symptoms: "Seasonal allergy symptoms",
+        appointmentDate: "29 Mar 2026",
+        time: "02:30 PM",
+        status: "COMPLETED",
+        prescriptionSummary: "Cetirizine 10mg once daily at bedtime for 5 days.",
+      },
+    ],
+    payments: {
+      totalPaid: 12800,
+      totalRefunded: 800,
+      items: [
+        {
+          id: "1232",
+          patientName: "Aarav Sharma",
+          symptoms: "Mild chest discomfort",
+          appointmentType: "Video Call",
+          appointmentDate: "18 Mar 2026",
+          time: "10:30 AM",
+          amount: 800,
+          status: "PAID",
+        },
+        {
+          id: "1233",
+          patientName: "Priya Nair",
+          symptoms: "Elevated blood pressure",
+          appointmentType: "Video Call",
+          appointmentDate: "22 Mar 2026",
+          time: "04:15 PM",
+          amount: 800,
+          status: "REFUND",
+        },
+        {
+          id: "1234",
+          patientName: "Rohan Verma",
+          symptoms: "Routine health checkup",
+          appointmentType: "Instant Consultations",
+          appointmentDate: "25 Mar 2026",
+          time: "11:00 AM",
+          amount: 800,
+          status: "PAID",
+        },
+      ],
+    },
+  };
 }

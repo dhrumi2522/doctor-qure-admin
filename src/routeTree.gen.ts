@@ -11,10 +11,12 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as CalendarRouteImport } from './routes/calendar'
-import { Route as ClinicVerificationRouteImport } from './routes/clinic-verification'
-import { Route as ClinicsRouteImport } from './routes/clinics'
 import { Route as DashboardRouteImport } from './routes/dashboard'
 import { Route as LoginRouteImport } from './routes/login'
+import { Route as ClinicVerificationIndexRouteImport } from './routes/clinic-verification/index'
+import { Route as ClinicVerificationClinicIdRouteImport } from './routes/clinic-verification/$clinicId'
+import { Route as ClinicsIndexRouteImport } from './routes/clinics/index'
+import { Route as ClinicsClinicIdRouteImport } from './routes/clinics/$clinicId'
 import { Route as DoctorVerificationIndexRouteImport } from './routes/doctor-verification/index'
 import { Route as DoctorVerificationDoctorIdRouteImport } from './routes/doctor-verification/$doctorId'
 import { Route as DoctorsIndexRouteImport } from './routes/doctors/index'
@@ -32,16 +34,6 @@ const CalendarRoute = CalendarRouteImport.update({
   path: '/calendar',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ClinicVerificationRoute = ClinicVerificationRouteImport.update({
-  id: '/clinic-verification',
-  path: '/clinic-verification',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ClinicsRoute = ClinicsRouteImport.update({
-  id: '/clinics',
-  path: '/clinics',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const DashboardRoute = DashboardRouteImport.update({
   id: '/dashboard',
   path: '/dashboard',
@@ -50,6 +42,27 @@ const DashboardRoute = DashboardRouteImport.update({
 const LoginRoute = LoginRouteImport.update({
   id: '/login',
   path: '/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ClinicVerificationIndexRoute = ClinicVerificationIndexRouteImport.update({
+  id: '/clinic-verification/',
+  path: '/clinic-verification/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ClinicVerificationClinicIdRoute =
+  ClinicVerificationClinicIdRouteImport.update({
+    id: '/clinic-verification/$clinicId',
+    path: '/clinic-verification/$clinicId',
+    getParentRoute: () => rootRouteImport,
+  } as any)
+const ClinicsIndexRoute = ClinicsIndexRouteImport.update({
+  id: '/clinics/',
+  path: '/clinics/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ClinicsClinicIdRoute = ClinicsClinicIdRouteImport.update({
+  id: '/clinics/$clinicId',
+  path: '/clinics/$clinicId',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DoctorVerificationIndexRoute = DoctorVerificationIndexRouteImport.update({
@@ -87,13 +100,15 @@ const PatientsPatientIdRoute = PatientsPatientIdRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/calendar': typeof CalendarRoute
-  '/clinic-verification': typeof ClinicVerificationRoute
-  '/clinics': typeof ClinicsRoute
   '/dashboard': typeof DashboardRoute
   '/login': typeof LoginRoute
+  '/clinic-verification/$clinicId': typeof ClinicVerificationClinicIdRoute
+  '/clinics/$clinicId': typeof ClinicsClinicIdRoute
   '/doctor-verification/$doctorId': typeof DoctorVerificationDoctorIdRoute
   '/doctors/$doctorId': typeof DoctorsDoctorIdRoute
   '/patients/$patientId': typeof PatientsPatientIdRoute
+  '/clinic-verification/': typeof ClinicVerificationIndexRoute
+  '/clinics/': typeof ClinicsIndexRoute
   '/doctor-verification/': typeof DoctorVerificationIndexRoute
   '/doctors/': typeof DoctorsIndexRoute
   '/patients/': typeof PatientsIndexRoute
@@ -101,13 +116,15 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/calendar': typeof CalendarRoute
-  '/clinic-verification': typeof ClinicVerificationRoute
-  '/clinics': typeof ClinicsRoute
   '/dashboard': typeof DashboardRoute
   '/login': typeof LoginRoute
+  '/clinic-verification/$clinicId': typeof ClinicVerificationClinicIdRoute
+  '/clinics/$clinicId': typeof ClinicsClinicIdRoute
   '/doctor-verification/$doctorId': typeof DoctorVerificationDoctorIdRoute
   '/doctors/$doctorId': typeof DoctorsDoctorIdRoute
   '/patients/$patientId': typeof PatientsPatientIdRoute
+  '/clinic-verification': typeof ClinicVerificationIndexRoute
+  '/clinics': typeof ClinicsIndexRoute
   '/doctor-verification': typeof DoctorVerificationIndexRoute
   '/doctors': typeof DoctorsIndexRoute
   '/patients': typeof PatientsIndexRoute
@@ -116,13 +133,15 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/calendar': typeof CalendarRoute
-  '/clinic-verification': typeof ClinicVerificationRoute
-  '/clinics': typeof ClinicsRoute
   '/dashboard': typeof DashboardRoute
   '/login': typeof LoginRoute
+  '/clinic-verification/$clinicId': typeof ClinicVerificationClinicIdRoute
+  '/clinics/$clinicId': typeof ClinicsClinicIdRoute
   '/doctor-verification/$doctorId': typeof DoctorVerificationDoctorIdRoute
   '/doctors/$doctorId': typeof DoctorsDoctorIdRoute
   '/patients/$patientId': typeof PatientsPatientIdRoute
+  '/clinic-verification/': typeof ClinicVerificationIndexRoute
+  '/clinics/': typeof ClinicsIndexRoute
   '/doctor-verification/': typeof DoctorVerificationIndexRoute
   '/doctors/': typeof DoctorsIndexRoute
   '/patients/': typeof PatientsIndexRoute
@@ -132,13 +151,15 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/calendar'
-    | '/clinic-verification'
-    | '/clinics'
     | '/dashboard'
     | '/login'
+    | '/clinic-verification/$clinicId'
+    | '/clinics/$clinicId'
     | '/doctor-verification/$doctorId'
     | '/doctors/$doctorId'
     | '/patients/$patientId'
+    | '/clinic-verification/'
+    | '/clinics/'
     | '/doctor-verification/'
     | '/doctors/'
     | '/patients/'
@@ -146,13 +167,15 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/calendar'
-    | '/clinic-verification'
-    | '/clinics'
     | '/dashboard'
     | '/login'
+    | '/clinic-verification/$clinicId'
+    | '/clinics/$clinicId'
     | '/doctor-verification/$doctorId'
     | '/doctors/$doctorId'
     | '/patients/$patientId'
+    | '/clinic-verification'
+    | '/clinics'
     | '/doctor-verification'
     | '/doctors'
     | '/patients'
@@ -160,13 +183,15 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/calendar'
-    | '/clinic-verification'
-    | '/clinics'
     | '/dashboard'
     | '/login'
+    | '/clinic-verification/$clinicId'
+    | '/clinics/$clinicId'
     | '/doctor-verification/$doctorId'
     | '/doctors/$doctorId'
     | '/patients/$patientId'
+    | '/clinic-verification/'
+    | '/clinics/'
     | '/doctor-verification/'
     | '/doctors/'
     | '/patients/'
@@ -175,13 +200,15 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   CalendarRoute: typeof CalendarRoute
-  ClinicVerificationRoute: typeof ClinicVerificationRoute
-  ClinicsRoute: typeof ClinicsRoute
   DashboardRoute: typeof DashboardRoute
   LoginRoute: typeof LoginRoute
+  ClinicVerificationClinicIdRoute: typeof ClinicVerificationClinicIdRoute
+  ClinicsClinicIdRoute: typeof ClinicsClinicIdRoute
   DoctorVerificationDoctorIdRoute: typeof DoctorVerificationDoctorIdRoute
   DoctorsDoctorIdRoute: typeof DoctorsDoctorIdRoute
   PatientsPatientIdRoute: typeof PatientsPatientIdRoute
+  ClinicVerificationIndexRoute: typeof ClinicVerificationIndexRoute
+  ClinicsIndexRoute: typeof ClinicsIndexRoute
   DoctorVerificationIndexRoute: typeof DoctorVerificationIndexRoute
   DoctorsIndexRoute: typeof DoctorsIndexRoute
   PatientsIndexRoute: typeof PatientsIndexRoute
@@ -203,20 +230,6 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CalendarRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/clinic-verification': {
-      id: '/clinic-verification'
-      path: '/clinic-verification'
-      fullPath: '/clinic-verification'
-      preLoaderRoute: typeof ClinicVerificationRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/clinics': {
-      id: '/clinics'
-      path: '/clinics'
-      fullPath: '/clinics'
-      preLoaderRoute: typeof ClinicsRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/dashboard': {
       id: '/dashboard'
       path: '/dashboard'
@@ -229,6 +242,34 @@ declare module '@tanstack/react-router' {
       path: '/login'
       fullPath: '/login'
       preLoaderRoute: typeof LoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/clinic-verification/': {
+      id: '/clinic-verification/'
+      path: '/clinic-verification'
+      fullPath: '/clinic-verification/'
+      preLoaderRoute: typeof ClinicVerificationIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/clinic-verification/$clinicId': {
+      id: '/clinic-verification/$clinicId'
+      path: '/clinic-verification/$clinicId'
+      fullPath: '/clinic-verification/$clinicId'
+      preLoaderRoute: typeof ClinicVerificationClinicIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/clinics/': {
+      id: '/clinics/'
+      path: '/clinics'
+      fullPath: '/clinics/'
+      preLoaderRoute: typeof ClinicsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/clinics/$clinicId': {
+      id: '/clinics/$clinicId'
+      path: '/clinics/$clinicId'
+      fullPath: '/clinics/$clinicId'
+      preLoaderRoute: typeof ClinicsClinicIdRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/doctor-verification/': {
@@ -279,13 +320,15 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   CalendarRoute: CalendarRoute,
-  ClinicVerificationRoute: ClinicVerificationRoute,
-  ClinicsRoute: ClinicsRoute,
   DashboardRoute: DashboardRoute,
   LoginRoute: LoginRoute,
+  ClinicVerificationClinicIdRoute: ClinicVerificationClinicIdRoute,
+  ClinicsClinicIdRoute: ClinicsClinicIdRoute,
   DoctorVerificationDoctorIdRoute: DoctorVerificationDoctorIdRoute,
   DoctorsDoctorIdRoute: DoctorsDoctorIdRoute,
   PatientsPatientIdRoute: PatientsPatientIdRoute,
+  ClinicVerificationIndexRoute: ClinicVerificationIndexRoute,
+  ClinicsIndexRoute: ClinicsIndexRoute,
   DoctorVerificationIndexRoute: DoctorVerificationIndexRoute,
   DoctorsIndexRoute: DoctorsIndexRoute,
   PatientsIndexRoute: PatientsIndexRoute,

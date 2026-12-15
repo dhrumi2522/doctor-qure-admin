@@ -54,14 +54,14 @@ export function DoctorVerificationDetailPage() {
             <button
               type="button"
               onClick={() => setPendingAction("REJECTED")}
-              className="h-9 min-w-[96px] rounded-md border border-[var(--brand-primary)] bg-white px-4 text-xs font-medium text-[var(--brand-primary)] transition-colors"
+              className="h-9 min-w-[96px] rounded-md border border-[var(--brand-primary)] bg-white px-4 text-xs font-medium text-[var(--brand-primary)]"
             >
               Reject
             </button>
             <button
               type="button"
               onClick={() => setPendingAction("APPROVED")}
-              className="h-9 min-w-[96px] rounded-md bg-[var(--brand-primary)] px-4 text-xs font-medium text-white transition-color"
+              className="h-9 min-w-[96px] rounded-md bg-[var(--brand-primary)] px-4 text-xs font-medium text-white"
             >
               Approve
             </button>

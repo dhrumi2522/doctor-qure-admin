@@ -9,3 +9,11 @@ export function useClinicsQuery(params: ManagementQueryParams) {
     placeholderData: keepPreviousData,
   });
 }
+
+export function useClinicDetailQuery(clinicId: string) {
+  return useQuery({
+    queryKey: ["clinic-detail", clinicId],
+    queryFn: () => clinicsService.getClinicById(clinicId),
+    enabled: Boolean(clinicId),
+  });
+}
