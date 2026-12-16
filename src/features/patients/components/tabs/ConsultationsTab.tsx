@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 import { Eye } from "lucide-react";
 import { DataTable, type DataTableColumn } from "@/components/common/DataTable";
-import { EntityDetailDialog } from "@/components/common/EntityDetailDialog";
+import { DetailsModal } from "@/components/common/DetailsModal";
 import { StatusBadge } from "@/components/common/StatusBadge";
 import {
   TableToolbar,
@@ -96,17 +96,12 @@ export function ConsultationsTab({ items }: ConsultationsTabProps) {
         emptyDescription="Try adjusting your search or status filter."
       />
 
-      <EntityDetailDialog
+      <DetailsModal
         open={Boolean(selectedConsultation)}
         onOpenChange={(open) => {
           if (!open) setSelectedConsultation(null);
         }}
-        title="Consultation Prescription"
-        subtitle={
-          selectedConsultation
-            ? `${selectedConsultation.doctorName} • ${selectedConsultation.appointmentDate}`
-            : undefined
-        }
+        title="Prescription Details"
         fields={
           selectedConsultation
             ? [
@@ -114,10 +109,24 @@ export function ConsultationsTab({ items }: ConsultationsTabProps) {
                   label: "Consultation ID",
                   value: `#${selectedConsultation.id}`,
                 },
+                {
+                  label: "Doctor Name",
+                  value: selectedConsultation.doctorName,
+                },
+                {
+                  label: "Date",
+                  value: selectedConsultation.appointmentDate,
+                },
+                { label: "Time", value: selectedConsultation.time },
                 { label: "Symptoms", value: selectedConsultation.symptoms },
+                {
+                  label: "Status",
+                  value: <StatusBadge status={selectedConsultation.status} />,
+                },
                 {
                   label: "Prescription",
                   value: selectedConsultation.prescriptionSummary ?? "—",
+                  fullWidth: true,
                 },
               ]
             : []

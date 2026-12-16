@@ -53,7 +53,7 @@ export function DoctorVerificationToolbar({
           onChange={(e) => onSearchChange(e.target.value)}
           placeholder="Search..."
           aria-label="Search doctor applications"
-          className="h-9 rounded-lg border-[var(--brand-border)] bg-white pl-9 pr-3 text-sm text-[var(--brand-heading)] placeholder:text-[var(--brand-muted)]/70 focus-visible:border-[var(--brand-primary)] focus-visible:ring-2 focus-visible:ring-[var(--brand-primary)]/15"
+          className="h-9 rounded-lg border-[var(--brand-border)] bg-white pl-9 pr-3 text-sm text-[var(--brand-heading)] placeholder:text-[var(--brand-muted)]/70"
         />
       </div>
 

@@ -10,7 +10,7 @@ export const FormInput = React.forwardRef<HTMLInputElement, FormInputProps>(
       <Input
         ref={ref}
         className={cn(
-          "h-11 rounded-lg border-[var(--brand-border)] bg-white px-3.5 text-sm text-[var(--brand-heading)] placeholder:text-[var(--brand-muted)]/70 focus-visible:border-[var(--brand-primary)] focus-visible:ring-2 focus-visible:ring-[var(--brand-primary)]/15",
+          "h-11 rounded-lg border-[var(--brand-border)] bg-white px-3.5 text-sm text-[var(--brand-heading)] placeholder:text-[var(--brand-muted)]/70",
           className
         )}
         {...props}

@@ -44,8 +44,6 @@ export function DoctorVerificationCard({
           flex w-full flex-col items-center
           text-center
           focus-visible:outline-none
-          focus-visible:ring-2
-          focus-visible:ring-[var(--brand-primary)]/30
           rounded-lg
         "
       >

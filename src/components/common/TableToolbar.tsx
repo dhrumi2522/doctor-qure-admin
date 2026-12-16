@@ -53,7 +53,7 @@ export function TableToolbar<T extends string = string>({
           onChange={(e) => onSearchChange(e.target.value)}
           placeholder={searchPlaceholder}
           aria-label={searchPlaceholder}
-          className="h-9 rounded-lg border-[var(--brand-border)] bg-white pl-9 pr-3 text-sm text-[var(--brand-heading)] placeholder:text-[var(--brand-muted)]/70 focus-visible:border-[var(--brand-primary)] focus-visible:ring-2 focus-visible:ring-[var(--brand-primary)]/15"
+          className="h-9 rounded-lg border-[var(--brand-border)] bg-white pl-9 pr-3 text-sm text-[var(--brand-heading)] placeholder:text-[var(--brand-muted)]/70"
         />
       </div>
 
@@ -72,7 +72,7 @@ export function TableToolbar<T extends string = string>({
         >
           <SelectTrigger
             aria-label="Filter by status"
-            className="h-[42px] w-[200px] shrink-0 gap-2 rounded-[6px] border border-[#E5E5E5] bg-white px-4 py-3 text-sm font-normal text-[var(--brand-heading)] shadow-none focus:ring-2 focus:ring-[var(--brand-primary)]/15"
+            className="h-[42px] w-[200px] shrink-0 gap-2 rounded-[6px] border border-[#E5E5E5] bg-white px-4 py-3 text-sm font-normal text-[var(--brand-heading)] shadow-none"
           >
             <SelectValue>{selectedLabel}</SelectValue>
           </SelectTrigger>

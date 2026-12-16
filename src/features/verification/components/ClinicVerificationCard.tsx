@@ -20,7 +20,7 @@ export function ClinicVerificationCard({
       <button
         type="button"
         onClick={() => onSelect(clinic.id)}
-        className="flex w-full flex-col gap-3 rounded-lg text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-primary)]/30"
+        className="flex w-full flex-col gap-3 rounded-lg text-left focus-visible:outline-none"
       >
         <div className="flex items-start gap-3">
           <div className="flex size-14 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-[var(--brand-border)] bg-[var(--brand-section)]">
