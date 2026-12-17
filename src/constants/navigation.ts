@@ -1,13 +1,16 @@
-import {
-  BadgeCheck,
-  Building2,
-  Calendar,
-  LayoutGrid,
-  ShieldCheck,
-  Stethoscope,
-  User,
-  type LucideIcon,
-} from "lucide-react";
+import { Calendar, type LucideIcon } from "lucide-react";
+import clinicManagementFillIcon from "@/assets/clinic-management-fill.svg";
+import clinicManagementIcon from "@/assets/clinic-management.svg";
+import clinicVerificationFillIcon from "@/assets/clinic-verification-fill.svg";
+import clinicVerificationIcon from "@/assets/clinic-verification.svg";
+import dashboardFillIcon from "@/assets/dashboard-fill.svg";
+import dashboardIcon from "@/assets/dashboard.svg";
+import doctorManagementFillIcon from "@/assets/doctor-managment-fill.svg";
+import doctorManagementIcon from "@/assets/doctor-managment.svg";
+import doctorVerificationFillIcon from "@/assets/doctor-verification-fill.svg";
+import doctorVerificationIcon from "@/assets/doctor-verification.svg";
+import patientManagementFillIcon from "@/assets/patient-managment-fill.svg";
+import patientManagementIcon from "@/assets/patient-managment.svg";
 
 export interface NavItemConfig {
   label: string;
@@ -19,43 +22,51 @@ export interface NavItemConfig {
     | "/clinics"
     | "/clinic-verification"
     | "/calendar";
-  icon: LucideIcon;
+  iconSrc?: string;
+  activeIconSrc?: string;
+  fallbackIcon?: LucideIcon;
 }
 
 export const SIDEBAR_NAV_ITEMS: NavItemConfig[] = [
   {
     label: "Dashboard",
     to: "/dashboard",
-    icon: LayoutGrid,
+    iconSrc: dashboardIcon,
+    activeIconSrc: dashboardFillIcon,
   },
   {
     label: "Patient Management",
     to: "/patients",
-    icon: User,
+    iconSrc: patientManagementIcon,
+    activeIconSrc: patientManagementFillIcon,
   },
   {
     label: "Doctor Management",
     to: "/doctors",
-    icon: Stethoscope,
+    iconSrc: doctorManagementIcon,
+    activeIconSrc: doctorManagementFillIcon,
   },
   {
     label: "Doctor Verification",
     to: "/doctor-verification",
-    icon: BadgeCheck,
+    iconSrc: doctorVerificationIcon,
+    activeIconSrc: doctorVerificationFillIcon,
   },
   {
     label: "Clinic Management",
     to: "/clinics",
-    icon: Building2,
+    iconSrc: clinicManagementIcon,
+    activeIconSrc: clinicManagementFillIcon,
   },
   {
     label: "Clinic Verification",
     to: "/clinic-verification",
-    icon: ShieldCheck,
+    iconSrc: clinicVerificationIcon,
+    activeIconSrc: clinicVerificationFillIcon,
   },
   {
     label: "Appointment Calendar",
     to: "/calendar",
-    icon: Calendar,
+    fallbackIcon: Calendar,
   },
 ];

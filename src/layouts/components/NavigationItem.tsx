@@ -8,12 +8,15 @@ interface NavigationItemProps {
   onClick?: () => void;
 }
 
-export function NavigationItem({
+export function NavigationItem({  
   item,
   isActive,
   onClick,
 }: NavigationItemProps) {
-  const Icon = item.icon;
+  const iconSrc = isActive
+    ? (item.activeIconSrc ?? item.iconSrc)
+    : item.iconSrc;
+  const FallbackIcon = item.fallbackIcon;
 
   return (
     <Link
@@ -27,13 +30,22 @@ export function NavigationItem({
           : "text-white/95 hover:bg-white/10 hover:text-white"
       )}
     >
-      <Icon
-        className={cn(
-          "size-4 shrink-0",
-          isActive ? "text-[var(--brand-primary)]" : "text-white"
-        )}
-        aria-hidden="true"
-      />
+      {iconSrc ? (
+        <img
+          src={iconSrc}
+          alt=""
+          aria-hidden="true"
+          className="size-4 shrink-0 object-contain"
+        />
+      ) : FallbackIcon ? (
+        <FallbackIcon
+          className={cn(
+            "size-4 shrink-0",
+            isActive ? "text-[var(--brand-primary)]" : "text-white"
+          )}
+          aria-hidden="true"
+        />
+      ) : null}
       <span className="truncate">{item.label}</span>
     </Link>
   );
