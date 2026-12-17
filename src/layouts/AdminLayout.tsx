@@ -22,14 +22,16 @@ export function AdminLayout({ children }: AdminLayoutProps) {
 
   return (
     <div className="flex min-h-screen w-full bg-[var(--brand-background)]">
+
       {/* Desktop & Tablet Sidebar */}
-      <div className="hidden md:sticky md:top-0 md:block md:h-screen md:w-[216px] md:shrink-0 lg:w-[232px]">
+      <div className="hidden md:sticky md:top-0 md:block md:h-screen md:w-[265px] md:shrink-0">
         <Sidebar
           currentPath={location.pathname}
           user={user}
           onLogout={handleLogout}
         />
       </div>
+
 
       {/* Mobile Drawer */}
       <MobileSidebar
